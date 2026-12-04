@@ -1,115 +1,219 @@
-import { motion } from 'framer-motion';
-import { GitCommit, Star, Flame, Code2 } from 'lucide-react';
+import { useEffect, useState, useCallback } from 'react';
+import { ExternalLink, GitFork, Star, RefreshCw, AlertCircle } from 'lucide-react';
 import { GithubIcon } from '../common/BrandIcons';
+import { logger } from '../../utils/logger';
+
+interface GitHubRepo {
+  id: number;
+  name: string;
+  description: string | null;
+  html_url: string;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  updated_at: string;
+}
+
+interface GitHubProfile {
+  public_repos: number;
+  followers: number;
+  html_url: string;
+}
+
+interface CachedGitHubState {
+  profile: GitHubProfile;
+  repos: GitHubRepo[];
+  fetchedAt: number;
+}
+
+const GITHUB_USER = 'Saiprasad2137';
+const CACHE_KEY = `gh_activity_${GITHUB_USER}_compact_v2`;
+const CACHE_TTL_MS = 15 * 60 * 1000;
 
 export function GithubActivity() {
-  const stats = [
-    { label: 'Total Contributions', value: '1,240+', icon: GitCommit, color: 'text-emerald-400' },
-    { label: 'Public Repositories', value: '25+', icon: GithubIcon, color: 'text-blue-400' },
-    { label: 'Current Coding Streak', value: '142 Days', icon: Flame, color: 'text-amber-400' },
-    { label: 'GitHub Stars Earned', value: '500+', icon: Star, color: 'text-purple-400' },
-  ];
+  const [profile, setProfile] = useState<GitHubProfile | null>(null);
+  const [repos, setRepos] = useState<GitHubRepo[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const languages = [
-    { name: 'TypeScript', percent: 45, color: '#3178C6' },
-    { name: 'JavaScript / React', percent: 30, color: '#F7DF1E' },
-    { name: 'HTML / Tailwind / Blade', percent: 15, color: '#06B6D4' },
-    { name: 'PHP / C++ / Python', percent: 10, color: '#777BB4' },
-  ];
+  const loadGitHubData = useCallback(async (forceRefresh = false) => {
+    setLoading(true);
+    setError(null);
+
+    if (!forceRefresh) {
+      try {
+        const cachedRaw = window.sessionStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw) as CachedGitHubState;
+          if (Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
+            setProfile(cached.profile);
+            setRepos(cached.repos);
+            setLoading(false);
+            return;
+          }
+        }
+      } catch {
+        // Ignore invalid cache
+      }
+    }
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
+    try {
+      const [profileRes, reposRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${GITHUB_USER}`, { signal: controller.signal }),
+        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=3`, {
+          signal: controller.signal,
+        }),
+      ]);
+
+      if (!profileRes.ok || !reposRes.ok) {
+        throw new Error(`GitHub API returned ${profileRes.status}/${reposRes.status}`);
+      }
+
+      const profileJson = (await profileRes.json()) as GitHubProfile;
+      const reposJson = (await reposRes.json()) as GitHubRepo[];
+
+      setProfile(profileJson);
+      setRepos(reposJson);
+
+      try {
+        const payload: CachedGitHubState = {
+          profile: profileJson,
+          repos: reposJson,
+          fetchedAt: Date.now(),
+        };
+        window.sessionStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+      } catch {
+        // Ignore storage errors
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to reach GitHub API';
+      logger.warn('GithubActivity', 'Failed to fetch GitHub repositories', { error: msg });
+      setError('Live GitHub repositories could not be loaded right now (offline or rate-limited).');
+    } finally {
+      window.clearTimeout(timeoutId);
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadGitHubData(false);
+  }, [loadGitHubData]);
 
   return (
-    <section id="github" className="py-24 relative bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono mb-3"
-          >
-            <GithubIcon className="w-3.5 h-3.5" />
-            <span>04 // METRICS & STACK BREAKDOWN</span>
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight"
-          >
-            Developer <span className="text-gradient">Metrics & Code Distribution</span>
-          </motion.h2>
-          <p className="mt-4 text-slate-400 text-sm sm:text-base">
-            Repository stats, development streak, and primary programming language breakdown.
-          </p>
-        </div>
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-          {stats.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="glass-panel p-5 rounded-2xl border border-white/10 flex flex-col justify-between"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono text-slate-400">{item.label}</span>
-                  <Icon className={`w-4 h-4 ${item.color}`} />
-                </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">
-                  {item.value}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Language Breakdown */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10"
-        >
-          <h3 className="text-sm font-bold text-white font-mono mb-4 flex items-center gap-2">
-            <Code2 className="w-4 h-4 text-blue-400" />
-            Primary Code Base Languages Breakdown
-          </h3>
-
-          {/* Progress Bar */}
-          <div className="w-full h-3 rounded-full overflow-hidden flex bg-slate-900 mb-4 border border-white/5">
-            {languages.map((lang) => (
-              <div
-                key={lang.name}
-                style={{ width: `${lang.percent}%`, backgroundColor: lang.color }}
-                className="h-full"
-                title={`${lang.name}: ${lang.percent}%`}
-              />
-            ))}
+    <section id="github" aria-labelledby="github-heading" className="py-4">
+      <div className="rounded-2xl border border-[#DDD1C0] bg-[#FBF8F3] p-4 sm:p-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#DDD1C0]">
+          <div className="flex items-center gap-2.5">
+            <GithubIcon className="w-4 h-4 text-[#B4532A] shrink-0" />
+            <h3 id="github-heading" className="text-sm sm:text-base font-semibold text-[#221D18]">
+              Recent GitHub Activity
+            </h3>
+            {profile && !loading && (
+              <span className="text-[11px] font-mono text-[#5C5147] px-2 py-0.5 rounded-md bg-[#EDE4D5] border border-[#DDD1C0]">
+                {profile.public_repos} repos
+              </span>
+            )}
           </div>
 
-          {/* Legend Badges */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
-            {languages.map((lang) => (
-              <div key={lang.name} className="flex items-center gap-2">
-                <span
-                  className="w-3 h-3 rounded-full shrink-0"
-                  style={{ backgroundColor: lang.color }}
-                />
-                <span className="text-slate-300 truncate">{lang.name}</span>
-                <span className="text-slate-500 font-bold ml-auto">{lang.percent}%</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void loadGitHubData(true)}
+              disabled={loading}
+              aria-label="Refresh GitHub repositories"
+              className="p-1.5 rounded-lg border border-[#DDD1C0] bg-[#F5EFE6] hover:bg-[#EDE4D5] text-[#5C5147] hover:text-[#221D18] transition-colors disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            </button>
+            <a
+              href={`https://github.com/${GITHUB_USER}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EDE4D5] hover:bg-[#E5D9C6] border border-[#DDD1C0] text-[11px] font-medium text-[#221D18] transition-colors"
+            >
+              <span>GitHub</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+        </div>
+
+        {/* Loading Skeletons */}
+        {loading && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-4" aria-busy="true" aria-label="Loading repositories">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="p-3 rounded-xl border border-[#DDD1C0] bg-[#F5EFE6] animate-pulse space-y-2">
+                <div className="h-3.5 w-2/3 bg-[#E5D9C6] rounded" />
+                <div className="h-3 w-full bg-[#EDE4D5] rounded" />
               </div>
             ))}
           </div>
-        </motion.div>
+        )}
 
+        {/* Explicit Error Fallback */}
+        {!loading && error && (
+          <div role="status" className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#5C5147]">
+            <div className="flex items-center gap-2 text-[#9E4420]">
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>{error}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void loadGitHubData(true)}
+              className="px-2.5 py-1 rounded-lg bg-[#EDE4D5] hover:bg-[#E5D9C6] border border-[#DDD1C0] text-[#221D18] font-medium shrink-0"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!loading && !error && repos.length === 0 && (
+          <p className="pt-4 text-xs text-[#5C5147]">No public repositories found on GitHub yet.</p>
+        )}
+
+        {/* Compact Live Repositories */}
+        {!loading && !error && repos.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-4">
+            {repos.slice(0, 3).map((repo) => (
+              <a
+                key={repo.id}
+                href={repo.html_url}
+                target="_blank"
+                rel="noreferrer"
+                className="p-3 rounded-xl border border-[#DDD1C0] hover:border-[#B4532A] bg-[#F5EFE6]/70 hover:bg-[#EDE4D5]/70 transition-all flex flex-col justify-between gap-2 group"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="text-xs font-semibold text-[#221D18] group-hover:text-[#9E4420] transition-colors truncate">
+                      {repo.name}
+                    </h4>
+                    <ExternalLink className="w-3 h-3 text-[#7E7266] group-hover:text-[#221D18] shrink-0" />
+                  </div>
+                  <p className="text-[11px] text-[#5C5147] mt-1 line-clamp-1">
+                    {repo.description || 'Repository source code and documentation.'}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between text-[10px] font-mono text-[#7E7266] pt-1.5 border-t border-[#DDD1C0]">
+                  <span>{repo.language || 'Code'}</span>
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex items-center gap-1">
+                      <Star className="w-2.5 h-2.5 text-[#9B6A2F]" />
+                      {repo.stargazers_count}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <GitFork className="w-2.5 h-2.5" />
+                      {repo.forks_count}
+                    </span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

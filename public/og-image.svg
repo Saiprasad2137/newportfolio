@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F5EFE6" />
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#FBF8F3" stroke="#DDD1C0" stroke-width="2" />
+  <rect x="112" y="120" width="52" height="52" rx="12" fill="#EDE4D5" stroke="#B4532A" stroke-opacity="0.6" />
+  <text x="138" y="153" text-anchor="middle" fill="#9E4420" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">SP</text>
+  <text x="112" y="258" fill="#221D18" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5">Poola Sai Prasad Reddy</text>
+  <text x="112" y="318" fill="#B4532A" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="600">Full-Stack &amp; Systems Software Engineer</text>
+  <text x="112" y="382" fill="#5C5147" font-family="Inter, system-ui, sans-serif" font-size="22">React · Node.js · Laravel · MySQL · MongoDB · C++ DSA</text>
+  <text x="112" y="492" fill="#7E7266" font-family="monospace" font-size="18">saiprasad2137.github.io/newportfolio</text>
+</svg>

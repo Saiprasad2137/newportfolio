@@ -1,54 +1,95 @@
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
 export function AuroraBackground() {
+  const highlightGridRef = useRef<HTMLDivElement | null>(null);
+  const glowRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let rafId = 0;
+    let latestX = -500;
+    let latestY = -500;
+    let visible = false;
+
+    const applyPosition = () => {
+      rafId = 0;
+      const opacity = visible ? '1' : '0';
+
+      if (highlightGridRef.current) {
+        highlightGridRef.current.style.setProperty('--gx', `${latestX}px`);
+        highlightGridRef.current.style.setProperty('--gy', `${latestY}px`);
+        highlightGridRef.current.style.opacity = opacity;
+      }
+
+      if (glowRef.current) {
+        glowRef.current.style.setProperty('--gx', `${latestX}px`);
+        glowRef.current.style.setProperty('--gy', `${latestY}px`);
+        glowRef.current.style.opacity = opacity;
+      }
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      latestX = e.clientX;
+      latestY = e.clientY;
+      visible = true;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(applyPosition);
+      }
+    };
+
+    const handleMouseLeave = () => {
+      visible = false;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(applyPosition);
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.addEventListener('mouseleave', handleMouseLeave);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      {/* Aurora Glow Blob 1 */}
-      <motion.div
-        className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-blue-600/20 to-indigo-600/20 blur-[120px]"
-        animate={{
-          x: [0, 50, -30, 0],
-          y: [0, -40, 30, 0],
-          scale: [1, 1.1, 0.9, 1],
-        }}
-        transition={{
-          duration: 18,
-          repeat: Infinity,
-          ease: 'easeInOut',
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+      {/* Subtle warm terracotta & sand top glow */}
+      <div
+        className="absolute inset-x-0 top-0 h-[520px]"
+        style={{
+          background:
+            'radial-gradient(ellipse 75% 60% at 50% -10%, rgba(180, 83, 42, 0.11), rgba(161, 110, 43, 0.05) 55%, transparent 80%)',
         }}
       />
 
-      {/* Aurora Glow Blob 2 */}
-      <motion.div
-        className="absolute top-1/3 right-1/4 w-[450px] h-[450px] rounded-full bg-gradient-to-tr from-purple-600/20 to-pink-600/15 blur-[120px]"
-        animate={{
-          x: [0, -60, 40, 0],
-          y: [0, 50, -30, 0],
-          scale: [1, 0.9, 1.15, 1],
-        }}
-        transition={{
-          duration: 22,
-          repeat: Infinity,
-          ease: 'easeInOut',
+      {/* Cursor-illuminated terracotta grid lines (visible only on hover) */}
+      <div
+        ref={highlightGridRef}
+        className="absolute inset-0 grid-pattern-highlight opacity-0 transition-opacity duration-300"
+        style={{
+          maskImage:
+            'radial-gradient(240px circle at var(--gx, -500px) var(--gy, -500px), #000 0%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(240px circle at var(--gx, -500px) var(--gy, -500px), #000 0%, transparent 100%)',
         }}
       />
 
-      {/* Aurora Glow Blob 3 */}
-      <motion.div
-        className="absolute bottom-1/4 left-1/3 w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-cyan-600/15 to-blue-600/15 blur-[140px]"
-        animate={{
-          x: [0, 40, -50, 0],
-          y: [0, -30, 40, 0],
-        }}
-        transition={{
-          duration: 25,
-          repeat: Infinity,
-          ease: 'easeInOut',
+      {/* Soft warm cursor sheen */}
+      <div
+        ref={glowRef}
+        className="absolute inset-0 opacity-0 transition-opacity duration-300"
+        style={{
+          background:
+            'radial-gradient(260px circle at var(--gx, -500px) var(--gy, -500px), rgba(180, 83, 42, 0.08), transparent 75%)',
         }}
       />
-
-      {/* Grid Pattern overlay */}
-      <div className="absolute inset-0 grid-pattern opacity-30 mask-radial-gradient"></div>
     </div>
   );
 }

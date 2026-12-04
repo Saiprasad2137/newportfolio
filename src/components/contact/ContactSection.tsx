@@ -1,92 +1,75 @@
 import { motion } from 'framer-motion';
 import { developerInfo } from '../../data/developerInfo';
 import { ContactForm } from './ContactForm';
-import { Mail, MapPin, MessageSquare, Sparkles } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon } from '../common/BrandIcons';
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-24 relative bg-background overflow-hidden">
+    <section id="contact" aria-labelledby="contact-heading" className="py-8 sm:py-10 relative overflow-hidden scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono mb-3"
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#9E4420]">
+            Contact
+          </span>
+          <h2
+            id="contact-heading"
+            className="mt-2 text-3xl sm:text-4xl font-bold text-[#221D18] tracking-[-0.02em]"
           >
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>06 // INITIATE CONTACT</span>
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight"
-          >
-            Let's Build <span className="text-gradient">Something Amazing</span>
-          </motion.h2>
-          <p className="mt-4 text-slate-400 text-sm sm:text-base">
-            Have a project in mind, a job opportunity, or just want to connect? Send a message below!
+            Get in Touch
+          </h2>
+          <p className="mt-3 text-[#5C5147] text-sm sm:text-base">
+            Open to software engineering internships, full-time roles, and technical collaborations.
           </p>
         </div>
 
-        {/* Split Screen Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* Left Column: Direct Info */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-5 space-y-6"
+            className="lg:col-span-5"
           >
-            <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6">
-              <h3 className="text-2xl font-bold text-white">
-                Get In Touch Direct
-              </h3>
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                I am actively seeking full-stack engineering roles, freelance SaaS projects, and AI development opportunities.
+            <div className="glass-panel p-6 sm:p-8 rounded-2xl space-y-6">
+              <h3 className="text-xl font-bold text-[#221D18]">Direct Channels</h3>
+              <p className="text-[#5C5147] text-xs sm:text-sm leading-relaxed">
+                Reach out directly via email or social links, or compose a validated inquiry using the form.
               </p>
 
-              <div className="space-y-4 font-mono text-xs">
+              <div className="space-y-3 font-mono text-xs">
                 <a
                   href={`mailto:${developerInfo.email}`}
-                  className="flex items-center gap-3 p-4 rounded-2xl bg-surface/60 border border-white/5 hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors group"
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-[#EDE4D5]/70 border border-[#DDD1C0] hover:border-[#B4532A] text-[#221D18] transition-colors"
                 >
-                  <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform">
+                  <div className="p-2 rounded-lg bg-[#B4532A]/15 text-[#9E4420]">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div>
-                    <span className="text-[10px] text-slate-400 block">EMAIL DIRECT</span>
-                    <span className="text-sm font-semibold">{developerInfo.email}</span>
+                  <div className="min-w-0">
+                    <span className="text-[10px] text-[#7E7266] block">EMAIL</span>
+                    <span className="text-sm font-medium truncate block">{developerInfo.email}</span>
                   </div>
                 </a>
 
-                <div className="flex items-center gap-3 p-4 rounded-2xl bg-surface/60 border border-white/5 text-slate-200">
-                  <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400">
+                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#EDE4D5]/70 border border-[#DDD1C0] text-[#221D18]">
+                  <div className="p-2 rounded-lg bg-[#3F624D]/15 text-[#2F4E3C]">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 block">LOCATION</span>
-                    <span className="text-sm font-semibold">{developerInfo.location}</span>
+                    <span className="text-[10px] text-[#7E7266] block">LOCATION</span>
+                    <span className="text-sm font-medium">{developerInfo.location}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Social Channels */}
               <div className="pt-2">
-                <span className="text-xs font-mono text-slate-400 block mb-3">CONNECT ON SOCIAL</span>
+                <span className="text-xs font-mono text-[#7E7266] block mb-3">PROFILES</span>
                 <div className="flex items-center gap-3">
                   <a
                     href={developerInfo.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 rounded-xl bg-surface/80 border border-white/10 text-slate-300 hover:text-white hover:border-blue-500/40 transition-all"
-                    title="GitHub"
+                    aria-label="GitHub profile"
+                    className="p-3 rounded-xl bg-[#EDE4D5] border border-[#DDD1C0] text-[#221D18] hover:border-[#B4532A] transition-colors"
                   >
                     <GithubIcon className="w-5 h-5" />
                   </a>
@@ -94,8 +77,8 @@ export function ContactSection() {
                     href={developerInfo.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 rounded-xl bg-surface/80 border border-white/10 text-slate-300 hover:text-white hover:border-blue-500/40 transition-all"
-                    title="LinkedIn"
+                    aria-label="LinkedIn profile"
+                    className="p-3 rounded-xl bg-[#EDE4D5] border border-[#DDD1C0] text-[#221D18] hover:border-[#B4532A] transition-colors"
                   >
                     <LinkedinIcon className="w-5 h-5" />
                   </a>
@@ -103,37 +86,29 @@ export function ContactSection() {
                     href={developerInfo.twitter}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 rounded-xl bg-surface/80 border border-white/10 text-slate-300 hover:text-white hover:border-blue-500/40 transition-all"
-                    title="Twitter"
+                    aria-label="Twitter profile"
+                    className="p-3 rounded-xl bg-[#EDE4D5] border border-[#DDD1C0] text-[#221D18] hover:border-[#B4532A] transition-colors"
                   >
                     <TwitterIcon className="w-5 h-5" />
                   </a>
                 </div>
               </div>
-
             </div>
           </motion.div>
 
-          {/* Right Column: Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-7 glass-panel-glow p-8 rounded-3xl border border-white/10"
+            className="lg:col-span-7 glass-panel-glow p-6 sm:p-8 rounded-2xl"
           >
-            <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-blue-400" />
-              Send a Direct Message
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-400 mb-6">
-              Fill out the details below and I'll respond within 24 hours.
+            <h3 className="text-xl font-bold text-[#221D18] mb-1.5">Send a Message</h3>
+            <p className="text-xs sm:text-sm text-[#5C5147] mb-6">
+              Fill out the form below to send a message.
             </p>
-
             <ContactForm />
           </motion.div>
-
         </div>
-
       </div>
     </section>
   );

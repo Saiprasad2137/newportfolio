@@ -1,144 +1,137 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { developerInfo } from '../../data/developerInfo';
-import { CareerTimeline } from './CareerTimeline';
-import { MapPin, Code, Cpu, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { MapPin, Code, Cpu, GraduationCap } from 'lucide-react';
 
 export function About() {
+  const [imgError, setImgError] = useState(false);
+  const rawAvatar = developerInfo.avatarUrl?.trim();
+  const avatarSrc = rawAvatar
+    ? rawAvatar.startsWith('http') || rawAvatar.startsWith('data:')
+      ? rawAvatar
+      : `${import.meta.env.BASE_URL}${rawAvatar.replace(/^\/+/, '')}`
+    : '';
+  const showPhoto = Boolean(avatarSrc) && !imgError;
+
   return (
-    <section id="about" className="py-24 relative overflow-hidden bg-background">
+    <section id="about" aria-labelledby="about-heading" className="py-8 sm:py-10 relative overflow-hidden scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono mb-3"
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#9E4420]">
+            About &amp; Academics
+          </span>
+          <h2
+            id="about-heading"
+            className="mt-2 text-3xl sm:text-4xl font-bold text-[#221D18] tracking-[-0.02em]"
           >
-            <Code className="w-3.5 h-3.5" />
-            <span>01 // ABOUT & ACADEMICS</span>
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight"
-          >
-            Engineering <span className="text-gradient">Full-Stack & AI Solutions</span>
-          </motion.h2>
+            Engineering Full-Stack &amp; Algorithmic Systems
+          </h2>
         </div>
 
-        {/* 2-Column Grid: Left Profile Card, Right Bio & Education */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
-          
-          {/* Left Column: Interactive Glass Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Compact Profile Box */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 glass-panel-glow p-6 sm:p-8 rounded-3xl border border-white/10 relative group"
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-4 glass-panel-glow p-5 rounded-2xl"
           >
-            {/* Avatar Container */}
-            <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-6 bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 p-1 shadow-2xl">
-              <div className="w-full h-full bg-slate-900 rounded-[14px] flex flex-col items-center justify-center relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-500">
-                {/* Visual Avatar Graphic */}
-                <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-500 to-violet-500 flex items-center justify-center text-3xl font-extrabold text-white shadow-xl mb-3">
-                  PSPR
-                </div>
-                <h3 className="text-lg font-bold text-white text-center px-2">{developerInfo.fullName}</h3>
-                <p className="text-xs font-mono text-blue-400 mt-1">B.Tech Computer Science & Engineering</p>
-
-                {/* Ambient glow inside avatar box */}
-                <div className="absolute inset-0 bg-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="flex items-center gap-3.5 pb-4 mb-4 border-b border-[#DDD1C0]">
+              <div className="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-[#EDE4D5] border border-[#DDD1C0]">
+                {showPhoto ? (
+                  <img
+                    src={avatarSrc}
+                    alt={`${developerInfo.fullName} portrait`}
+                    onError={() => setImgError(true)}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-[#231D17] flex items-center justify-center text-base font-bold tracking-wider text-[#F5EFE6]">
+                    PSPR
+                  </div>
+                )}
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-[#221D18] truncate">
+                  {developerInfo.fullName}
+                </h3>
+                <p className="text-[11px] font-mono text-[#9E4420] mt-0.5 leading-snug">
+                  B.Tech Computer Science &amp; Engineering
+                </p>
               </div>
             </div>
 
-            {/* Quick Details Badges */}
-            <div className="space-y-3 font-mono text-xs text-slate-300">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-surface/60 border border-white/5">
-                <span className="flex items-center gap-2 text-slate-400">
-                  <GraduationCap className="w-3.5 h-3.5 text-blue-400" />
+            <div className="space-y-2 font-mono text-[11px] text-[#221D18]">
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#EDE4D5]/70 border border-[#DDD1C0]">
+                <span className="flex items-center gap-1.5 text-[#5C5147] shrink-0">
+                  <GraduationCap className="w-3.5 h-3.5 text-[#B4532A]" />
                   University
                 </span>
-                <span className="text-white font-medium text-right">LPU (CGPA: 7.62)</span>
+                <span className="text-[#221D18] font-medium text-right">LPU (7.62 CGPA)</span>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-surface/60 border border-white/5">
-                <span className="flex items-center gap-2 text-slate-400">
-                  <Cpu className="w-3.5 h-3.5 text-purple-400" />
-                  Core Stack
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#EDE4D5]/70 border border-[#DDD1C0]">
+                <span className="flex items-center gap-1.5 text-[#5C5147] shrink-0">
+                  <Cpu className="w-3.5 h-3.5 text-[#9B6A2F]" />
+                  Stack
                 </span>
-                <span className="text-emerald-400 font-medium">React • Node • Laravel • C++</span>
+                <span className="text-[#221D18] font-medium text-right truncate">React • Node • Laravel • C++</span>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-surface/60 border border-white/5">
-                <span className="flex items-center gap-2 text-slate-400">
-                  <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#EDE4D5]/70 border border-[#DDD1C0]">
+                <span className="flex items-center gap-1.5 text-[#5C5147] shrink-0">
+                  <MapPin className="w-3.5 h-3.5 text-[#3F624D]" />
                   Location
                 </span>
-                <span className="text-white font-medium">Punjab / AP, India</span>
+                <span className="text-[#221D18] font-medium text-right">Punjab / AP, India</span>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Bio & Academic Credentials */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* Right Column: Bio & Academics */}
+          <div className="lg:col-span-8 space-y-6">
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10"
+              transition={{ duration: 0.45, delay: 0.05 }}
+              className="glass-panel p-6 sm:p-8 rounded-2xl space-y-4"
             >
-              <h3 className="text-2xl font-bold text-white mb-4">
-                Hi, I'm <span className="text-blue-400">{developerInfo.fullName}</span>
+              <h3 className="text-xl font-bold text-[#221D18] flex items-center gap-2">
+                <Code className="w-5 h-5 text-[#B4532A]" />
+                Background &amp; Engineering Focus
               </h3>
-              <p className="text-slate-300 leading-relaxed text-sm sm:text-base mb-4">
+              <p className="text-[#221D18] leading-relaxed text-sm sm:text-base">
                 {developerInfo.bio}
               </p>
-              <p className="text-slate-400 leading-relaxed text-xs sm:text-sm">
-                Driven by software architecture, efficient algorithmic logic, and responsive UI design. Proven track record building full-stack Web applications (Laravel, PHP, React, Node.js, Express, MongoDB, MySQL) and AI/DSA interview platforms in C++.
+              <p className="text-[#5C5147] leading-relaxed text-xs sm:text-sm">
+                Focused on clean software architecture, efficient algorithmic logic, and responsive UI engineering—delivering role-based dashboards, RESTful APIs, and adaptive C++ interview simulators from concept to deployment.
               </p>
             </motion.div>
 
-            {/* Education Cards */}
             <div>
-              <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-blue-400" />
-                Education & Academic Standing
+              <h3 className="text-base font-semibold text-[#221D18] mb-4 flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 text-[#B4532A]" />
+                Education &amp; Academic Standing
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
                 {developerInfo.education.map((edu) => (
-                  <div key={edu.degree} className="glass-panel p-4 rounded-2xl border border-white/10 flex flex-col justify-between">
+                  <div key={edu.degree} className="glass-panel p-4 rounded-xl flex flex-col justify-between gap-3">
                     <div>
-                      <span className="text-[10px] text-blue-400 font-bold block mb-1">{edu.period}</span>
-                      <h4 className="font-bold text-white mb-1 line-clamp-2">{edu.degree}</h4>
-                      <p className="text-[11px] text-slate-400 mb-2">{edu.institution}</p>
+                      <span className="text-[11px] text-[#9E4420] font-semibold block mb-1">{edu.period}</span>
+                      <h4 className="font-semibold text-[#221D18] mb-1">{edu.degree}</h4>
+                      <p className="text-[11px] text-[#5C5147]">{edu.institution}</p>
                     </div>
-                    <span className="text-emerald-400 font-bold text-xs bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 w-fit">
+                    <span className="text-[#2F4E3C] font-semibold text-xs bg-[#3F624D]/10 px-2.5 py-0.5 rounded border border-[#3F624D]/25 w-fit">
                       {edu.score}
                     </span>
                   </div>
                 ))}
               </div>
             </div>
-
           </div>
-
         </div>
-
-        {/* Career Timeline */}
-        <div>
-          <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-blue-400" />
-            Project & Academic Journey Timeline
-          </h3>
-          <CareerTimeline />
-        </div>
-
       </div>
     </section>
   );

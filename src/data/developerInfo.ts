@@ -13,6 +13,7 @@ export interface DeveloperInfo {
   linkedin: string;
   twitter: string;
   portfolio: string;
+  avatarUrl?: string;
   education: {
     degree: string;
     institution: string;
@@ -27,7 +28,7 @@ export const developerInfo: DeveloperInfo = {
   fullName: "Poola Sai Prasad Reddy",
   title: "Full Stack Developer | B.Tech CSE Student",
   role: "Full Stack Developer",
-  tagline: "Building full-stack web applications, RESTful APIs, and AI prep platforms with React, Node, Laravel, and C++.",
+  tagline: "Passionate about turning ideas into meaningful web experiences.",
   bio: "Computer Science & Engineering undergraduate at Lovely Professional University (CGPA: 7.62). Experienced in building full-stack web platforms using React.js, Node.js, Express, MongoDB, PHP, Laravel, and MySQL with a strong foundation in C++ and Data Structures & Algorithms.",
   status: "Available for Software Engineering Roles & Projects",
   location: "Punjab / Andhra Pradesh, India",
