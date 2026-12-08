@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saiprasad2137.github.io/newportfolio/sitemap.xml
