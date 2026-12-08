@@ -17,6 +17,7 @@ export const skillsData: Skill[] = [
   // Backend
   { name: "NodeJS & Express.js", iconName: "Server", category: "Backend", description: "RESTful API design, Middleware, CRUD routing", color: "#3F624D" },
   { name: "PHP & Laravel", iconName: "Cpu", category: "Backend", description: "Eloquent ORM, RBAC security, Middleware, MVC", color: "#6E5A4F" },
+  { name: "Django", iconName: "Network", category: "Backend", description: "MTV architecture, Django ORM, REST APIs, Auth", color: "#3F624D" },
   { name: "C / C++", iconName: "Terminal", category: "Backend", description: "Data Structures & Algorithms (DSA), OOP, memory management", color: "#4D5D6D" },
   { name: "Python", iconName: "Terminal", category: "Backend", description: "Scripting, algorithmic logic, data processing", color: "#7C633A" },
 
