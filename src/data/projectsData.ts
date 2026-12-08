@@ -1,3 +1,8 @@
+import startupManagementPreview from '../assets/startup-management-preview.jpg';
+import personalTrainingPreview from '../assets/personal-training-preview.png';
+import loomifyPreview from '../assets/loomify-preview.jpg';
+import aiInterviewPreview from '../assets/ai-interview-preview.png';
+
 export type ProjectCategory = 'Full-Stack' | 'E-Commerce' | 'Systems / C++';
 
 export interface Project {
@@ -35,6 +40,7 @@ export const projectsData: Project[] = [
     ],
     challenges: "Designing custom Laravel authorization middleware and normalized Eloquent ORM relationships so investor accounts cannot access admin mutations.",
     githubUrl: "https://www.github.com/Saiprasad2137",
+    screenshotUrl: startupManagementPreview,
     badge: "March 2026",
     mockupBg: "from-[#EDE4D5] to-[#DFD1BC]",
     previewGradient: "from-[#6E3B26] via-[#8F4A2C] to-[#4A382B]"
@@ -55,6 +61,7 @@ export const projectsData: Project[] = [
     ],
     challenges: "Structuring flexible MongoDB document schemas for varying workout routines while keeping dashboard fetches fast and predictable.",
     githubUrl: "https://www.github.com/Saiprasad2137",
+    screenshotUrl: personalTrainingPreview,
     badge: "November 2025",
     mockupBg: "from-[#EDE4D5] to-[#DFD1BC]",
     previewGradient: "from-[#354E40] via-[#466352] to-[#2B3D32]"
@@ -75,6 +82,7 @@ export const projectsData: Project[] = [
     ],
     challenges: "Optimizing MySQL filtering queries and designing a responsive multi-column storefront without layout shifts.",
     githubUrl: "https://www.github.com/Saiprasad2137",
+    screenshotUrl: loomifyPreview,
     badge: "April 2025",
     mockupBg: "from-[#EDE4D5] to-[#DFD1BC]",
     previewGradient: "from-[#6A4F2B] via-[#886638] to-[#463621]"
@@ -95,6 +103,7 @@ export const projectsData: Project[] = [
     ],
     challenges: "Structuring fast C++ algorithmic evaluation routines and surfacing clear complexity feedback in the practice UI.",
     githubUrl: "https://www.github.com/Saiprasad2137",
+    screenshotUrl: aiInterviewPreview,
     badge: "August 2025",
     mockupBg: "from-[#EDE4D5] to-[#DFD1BC]",
     previewGradient: "from-[#4A4038] via-[#5E5045] to-[#342C26]"

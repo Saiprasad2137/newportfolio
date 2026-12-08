@@ -22,15 +22,29 @@ export function ProjectPreviewMockup({ project, compact = true }: ProjectPreview
   const [imgFailed, setImgFailed] = useState(false);
 
   if (project.screenshotUrl && !imgFailed) {
+    if (!compact) {
+      return (
+        <div className="w-full h-full p-3 bg-[#F5EFE6] flex items-center justify-center">
+          <img
+            src={project.screenshotUrl}
+            alt={`${project.title} preview`}
+            onError={() => setImgFailed(true)}
+            className="max-w-full max-h-full object-contain rounded-lg border border-[#DDD1C0] shadow-sm"
+          />
+        </div>
+      );
+    }
+
     return (
-      <div className="relative w-full h-full overflow-hidden">
-        <img
-          src={project.screenshotUrl}
-          alt={`${project.title} preview`}
-          onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#231D17]/70 via-transparent to-transparent" />
+      <div className="w-full h-full p-2.5 bg-[#F5EFE6]">
+        <div className="relative w-full h-full rounded-lg overflow-hidden border border-[#DDD1C0] shadow-sm">
+          <img
+            src={project.screenshotUrl}
+            alt={`${project.title} preview`}
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+          />
+        </div>
       </div>
     );
   }

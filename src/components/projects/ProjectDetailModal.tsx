@@ -66,7 +66,13 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           </div>
 
           <div className="p-6 sm:p-8 space-y-6 overflow-y-auto bg-[#FBF8F3]">
-            <div className={`w-full h-56 sm:h-64 rounded-xl bg-gradient-to-r ${project.previewGradient} flex items-center justify-center relative overflow-hidden p-4 border border-[#DDD1C0]`}>
+            <div
+              className={`w-full rounded-xl flex items-center justify-center relative overflow-hidden border border-[#DDD1C0] ${
+                project.screenshotUrl
+                  ? 'h-72 sm:h-96 bg-[#F5EFE6]'
+                  : `h-56 sm:h-64 bg-gradient-to-r ${project.previewGradient} p-4`
+              }`}
+            >
               <ProjectPreviewMockup project={project} compact={false} />
             </div>
 

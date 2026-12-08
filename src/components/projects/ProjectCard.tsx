@@ -46,7 +46,11 @@ export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
           type="button"
           onClick={() => onSelect(project)}
           aria-label={`Open case study for ${project.title}`}
-          className={`relative w-full h-52 sm:h-56 bg-gradient-to-tr ${project.previewGradient} flex items-center justify-center cursor-pointer overflow-hidden group-hover:brightness-105 transition-all text-left`}
+          className={`relative w-full h-52 sm:h-56 ${
+            project.screenshotUrl
+              ? 'bg-[#F5EFE6] border-b border-[#DDD1C0]'
+              : `bg-gradient-to-tr ${project.previewGradient}`
+          } flex items-center justify-center cursor-pointer overflow-hidden group-hover:brightness-[1.02] transition-all text-left`}
         >
           <ProjectPreviewMockup project={project} />
         </button>
