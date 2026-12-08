@@ -6,7 +6,6 @@ import { AuroraBackground } from './components/hero/AuroraBackground';
 import { About } from './components/about/About';
 import { TechArsenal } from './components/skills/TechArsenal';
 import { FeaturedProjects } from './components/projects/FeaturedProjects';
-import { GithubActivity } from './components/github/GithubActivity';
 import { CareerTimeline } from './components/about/CareerTimeline';
 import { InteractiveGlobe } from './components/3d/InteractiveGlobe';
 import { Achievements } from './components/achievements/Achievements';
@@ -30,11 +29,6 @@ export default function App() {
           <Hero />
           <FeaturedProjects />
           <Achievements />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <ErrorBoundary fallbackTitle="GitHub activity unavailable">
-              <GithubActivity />
-            </ErrorBoundary>
-          </div>
           <TechArsenal />
           <CareerTimeline />
           <About />
